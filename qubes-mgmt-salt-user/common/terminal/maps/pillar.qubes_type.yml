@@ -1,10 +1,11 @@
+#!jinja|yaml
 app:
-  config_path: '/home/user/.config'
-  user: {{ user }}
-  group: {{ user }}
-  mode: '0600'
+  config_path: "/home/user/.config"
+  user: "{{ user }}"
+  group: "{{ user }}"
+  mode: "0600"
 template:
-  config_path: '/etc/skel/.config'
+  config_path: "/etc/skel/.config"
   user: root
   group: root
-  mode: '0644'
+  mode: "0644"

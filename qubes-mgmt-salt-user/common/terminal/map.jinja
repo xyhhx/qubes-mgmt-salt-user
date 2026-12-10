@@ -1,16 +1,23 @@
-{%- from 'utils/user_info.jinja' import user with context -%}
+{%- if grains.id != "dom0" -%}
+{%- from "utils/user_info.jinja" import user with context -%}
 
-{%- import_yaml tpldir ~ '/defaults.yml' as defaults with context -%}
-{%- import_yaml tpldir ~ '/maps/grains.os_family.yml' as osfamily_map -%}
-{%- import_yaml tpldir ~ '/maps/pillar.qubes_type.yml' as qubestype_map with context -%}
+{%- import_yaml tpldir ~ "/defaults.yml" as defaults with context -%}
+{%- import_yaml tpldir ~ "/maps/grains.os_family.yml" as osfamily_map -%}
+{%- import_yaml tpldir ~ "/maps/pillar.qubes_type.yml" as qubestype_map with context -%}
 
 {%- set terminal = {} -%}
-{%- for to_merge in [
+{%- do salt["defaults.merge"](terminal,
   defaults,
-  salt['grains.filter_by'](osfamily_map, default={}),
-  salt['pillar.filter_by'](qubestype_map, 'qubes:type', default={})
-] -%}
-  {%- do salt['defaults.merge'](terminal, to_merge, in_place=true) -%}
-{%- endfor -%}
+  merge_lists=true,
+  in_place=true) -%}
+{%- do salt["defaults.merge"](terminal,
+  salt["grains.filter_by"](osfamily_map, default={}),
+  merge_lists=true,
+  in_place=true) -%}
+{%- do salt["defaults.merge"](terminal,
+  salt["pillar.filter_by"](qubestype_map, pillar="qubes:type", default={}),
+  merge_lists=true,
+  in_place=true) -%}
 
+{%- endif -%}
 {#- vim: set ft=salt syntax=salt.jinja ts=2 sw=2 sts=2 et : -#}
