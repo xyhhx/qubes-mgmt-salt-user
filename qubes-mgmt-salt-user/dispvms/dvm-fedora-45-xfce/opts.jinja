@@ -8,7 +8,11 @@ prefs:
   - netvm: "*default*"
 features:
   - enable:
+    - appmenus-dispvm
     - service.hardened_malloc
+  - set:
+    - menu-items: Alacritty.desktop
+    - menu-favorites: "@disp:Alacritty"
 {%- endload -%}
 
 {%- set vm = {} -%}
