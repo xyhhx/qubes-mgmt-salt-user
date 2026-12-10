@@ -1,5 +1,5 @@
 {%- if grains.id != "dom0" -%}
-{%- from "utils/macros/macros.html" import set_papirus_icon_colors -%}
+{%- from "utils/macros/set_papirus_icon_colors.sls" import set_papirus_icon_colors -%}
 
 {%- set icon_color = salt["grains.filter_by"]({
   "dvm-fedora-45-xfce": "carbine",
