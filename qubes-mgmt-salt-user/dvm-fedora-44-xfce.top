@@ -1,7 +1,7 @@
-{%- set vm_name = "dvm-fedora-44-xfce" -%}
+{%- set vm_name = "dvm-fedora-45-xfce" -%}
 
 user:
   'dom0':
-    - dispvms.dvm-fedora-44-xfce
+    - dispvms.dvm-fedora-45-xfce
 
 {#- vim: set ft=salt syn=salt.jinja.yaml ts=2 sw=2 sts=2 et : -#}

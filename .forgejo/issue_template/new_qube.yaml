@@ -27,9 +27,9 @@ body:
       description: What official Qubes template will it be based on?
       options:
         - archlinux
-        - fedora-44
-        - fedora-44-minimal
-        - fedora-44-xfce
+        - fedora-45
+        - fedora-45-minimal
+        - fedora-45-xfce
         - debian-13
         - debian-13-minimal
         - debian-13-xfce

@@ -1,13 +1,13 @@
 # "Disposable Templates" (dvm-*)
 present:
-  - template: fedora-44-minimal
+  - template: fedora-45-minimal
   - class: AppVM
   - label: red
 
   - flags: []
 
 prefs:
-  - template: fedora-44-minimal
+  - template: fedora-45-minimal
   - class: AppVM
   - label: red
 

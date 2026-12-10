@@ -1,6 +1,6 @@
 # TemplateVMs
 # present:
-#   # - template: fedora-44-minimal
+#   # - template: fedora-45-minimal
 #   - class: TemplateVM
 #   - label: black
 #
